@@ -84,7 +84,8 @@
     if (!due) return "";
     const d = new Date(due + "T00:00:00");
     const today = new Date();
-    const diff = Math.floor((d - today) / 86400000);
+    const day = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+    const diff = (day(d) - day(today)) / (24 * 60 * 60 * 1000);
     if (diff < 0)
       return `Overdue by ${Math.abs(diff)} day${
         Math.abs(diff) === 1 ? "" : "s"
